@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #08080a;
+  --flux: #ef3b2e;
+  --iris: #5b8def;
+  --gold: #f0c46a;
+  --plasm: #f97316;
+  --steel: #c2c6d4;
+  --ink: #f6f6f8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--ink);
+}
+
+body {
+  background-color: #08080a;
+  background-image:
+    radial-gradient(ellipse 1200px 640px at 8% -8%, rgba(239, 59, 46, 0.11), transparent 60%),
+    radial-gradient(ellipse 1000px 560px at 94% 2%, rgba(91, 141, 239, 0.10), transparent 62%),
+    radial-gradient(ellipse 900px 560px at 50% 118%, rgba(240, 196, 106, 0.05), transparent 60%);
+  font-family: "Newsreader", ui-serif, Georgia, serif;
+  letter-spacing: 0.002em;
+}
+
+::selection { background: rgba(239, 59, 46, 0.4); color: #fff; }
+
+.display { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 600; letter-spacing: -0.015em; }
+.zh { font-family: "Noto Serif SC", serif; }
+.zhsans { font-family: "Noto Sans SC", sans-serif; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.64rem; color: var(--flux);
+}
+
+/* the ignition gradient — red → ember → titanium */
+.spark-text {
+  background: linear-gradient(100deg, #ff6f5e 0%, #ef3b2e 32%, #f97316 64%, #f0c46a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.flux-text { color: #ff6f5e; }
+.iris-text { color: #93b4ff; }
+.steel-text { color: #c2c6d4; }
+.plasm-text { color: #fdaa5e; }
+.gold-text {
+  color: #f6dca0;
+  text-shadow: 0 0 26px rgba(240, 196, 106, 0.45), 0 0 76px rgba(240, 196, 106, 0.18);
+}
+.flux-glow {
+  color: #ff6f5e;
+  text-shadow: 0 0 26px rgba(239, 59, 46, 0.5), 0 0 80px rgba(239, 59, 46, 0.2);
+}
+
+/* matte carbon panel with a hairline */
+.panel {
+  background: linear-gradient(160deg, rgba(42, 42, 55, 0.45), rgba(13, 13, 17, 0.92));
+  border: 1px solid rgba(194, 198, 212, 0.10);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.panel:hover { border-color: rgba(239, 59, 46, 0.42); box-shadow: 0 0 44px -18px rgba(239,59,46,0.65); }
+
+.panel-iris { border-color: rgba(91,141,239,0.2); }
+.panel-iris:hover { border-color: rgba(91,141,239,0.55); box-shadow: 0 0 44px -18px rgba(91,141,239,0.6); }
+.panel-steel { border-color: rgba(194,198,212,0.18); }
+.panel-steel:hover { border-color: rgba(194,198,212,0.5); box-shadow: 0 0 44px -18px rgba(194,198,212,0.45); }
+.panel-plasm { border-color: rgba(249,115,22,0.2); }
+.panel-plasm:hover { border-color: rgba(249,115,22,0.55); box-shadow: 0 0 44px -18px rgba(249,115,22,0.6); }
+.panel-gold { border-color: rgba(240,196,106,0.18); }
+.panel-gold:hover { border-color: rgba(240,196,106,0.5); box-shadow: 0 0 44px -18px rgba(240,196,106,0.55); }
+
+.rule-flux {
+  background: linear-gradient(90deg, transparent, rgba(239,59,46,0.65) 14%, rgba(249,115,22,0.5) 44%, rgba(240,196,106,0.5) 70%, rgba(91,141,239,0.4) 90%, transparent);
+}
+
+/* drifting ember */
+@keyframes drift {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  18% { opacity: 0.85; }
+  100% { transform: translateY(-260px) scale(1.25); opacity: 0; }
+}
+.drift { animation: drift linear infinite; }
+
+/* flowing dashed trajectory */
+@keyframes flow { to { stroke-dashoffset: -48; } }
+.flow { stroke-dasharray: 5 8; animation: flow 1.7s linear infinite; }
+
+/* pulse — ignition / urgency shimmer */
+@keyframes qpulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+.pulse { animation: qpulse 2.4s ease-in-out infinite; }
+
+/* slow spin */
+@keyframes spin360 { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin360 30s linear infinite; transform-origin: center; }
+.spin-rev { animation: spin360 44s linear infinite reverse; transform-origin: center; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.45s ease both; }
+
+/* breathing glow */
+@keyframes breathe { 0%,100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+.breathe { animation: breathe 4.5s ease-in-out infinite; }
+
+/* twinkle for stars */
+@keyframes twinkle { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #08080a; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #1d1d26, #3a3a4a); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #3a3a4a, #b91c1c); }
