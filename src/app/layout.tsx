@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Gewenbo", url: "https://psyverse.fun" }],
   alternates: { canonical: "/", languages: { en: "/", "zh-CN": "/", "x-default": "/" } },
   openGraph: {
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "The Book of Elon · 《埃隆之书》深度解读 — An Analytical Companion to Eric Jorgenson’s Anthology of Elon Musk’s Operating Principles" }],
     title: "The Book of Elon — An Analytical Companion",
     description:
       "A bilingual study guide to Eric Jorgenson's anthology of Elon Musk's operating principles: the four-part framework, the Algorithm, first-principles thinking, the Zip2→SpaceX arc, and the distilled Musk Laws — with original interactive visualizations. Independent commentary, not the book.",
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
     alternateLocale: ["zh_CN"],
   },
   twitter: {
+    images: ["/twitter-image.png"],
     card: "summary_large_image",
     title: "The Book of Elon — An Analytical Companion",
     description: "A bilingual analytical companion to Eric Jorgenson's 'The Book of Elon': the four-part framework, the Algorithm, first principles, the founder's arc, and the Musk Laws — with original interactive visualizations.",
